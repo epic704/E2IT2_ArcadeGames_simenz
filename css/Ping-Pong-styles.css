@@ -1,5 +1,3 @@
-@charset "utf-8";
-
 /* Seitenlayout wie bei Snake: Header, Main, Footer untereinander */
 body {
   grid-template-areas:
@@ -24,19 +22,6 @@ body {
   margin: 0;
 }
 
-/* Punktestand oben */
-.game-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  padding-bottom: 12px;
-  border-bottom: 2px dashed rgba(247, 217, 255, 0.45);
-  font-size: clamp(0.55rem, 2vw, 0.85rem);
-}
-
-.score span { color: #ff5ad9; }
-.highscore span { color: #42f5e9; }
 
 /* Rahmen um das Spielfeld: scrollt, falls der Bildschirm zu schmal ist */
 .spielfeld-rahmen {
@@ -112,39 +97,12 @@ body {
   color: #fff;
 }
 
-/* Fußzeile im Spielkasten */
-.game-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  color: #e5c7f5;
-  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
-}
-
 .badge {
   padding: 6px 8px;
   border: 1px solid rgba(247, 217, 255, 0.4);
   border-radius: 6px;
   color: #42f5e9;
   white-space: nowrap;
-}
-
-/* Link zurück zur Startseite */
-.home-link {
-  display: inline-block;
-  padding: 10px 14px;
-  border: 1px solid rgba(247, 217, 255, 0.5);
-  border-radius: 8px;
-  color: #42f5e9;
-  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
-  text-decoration: none;
-}
-
-.home-link:hover {
-  background: rgba(255, 90, 217, 0.16);
-  color: #fff;
 }
 
 /* Handy-Ansicht */

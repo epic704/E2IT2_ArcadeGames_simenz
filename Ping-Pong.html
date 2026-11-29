@@ -17,17 +17,18 @@
 <body>
   <header>
     <h1 class="retro-title"><span class="line">Ping-Pong</span></h1>
+    <nav>
+      <a href="./index.html">Zurück zur Haupt Seite</a>
+    </nav>
   </header>
 
   <main class="arcade-cabinet">
     <h2 class="retro-ueber"><span class="line">Spielstand</span></h2>
-
     <!-- Punktestand der beiden Spieler -->
     <div class="game-header">
       <div class="score">SPIELER 1: <span id="punkte1">0</span></div>
       <div class="highscore">SPIELER 2: <span id="punkte2">0</span></div>
     </div>
-
     <!-- Rahmen, damit das Spielfeld auf kleinen Bildschirmen scrollbar bleibt -->
     <div class="spielfeld-rahmen">
       <div id="spielfeld" aria-label="Ping-Pong Spielfeld">
@@ -36,20 +37,24 @@
         <div id="s2"></div>
       </div>
     </div>
-
     <!-- Knöpfe zum Starten und Zurücksetzen -->
     <div class="steuerung">
       <button id="play">Spiel starten</button>
       <button id="reset">Zurücksetzen</button>
     </div>
-
     <div class="game-footer">
       <span>[W/S] SPIELER 1</span>
       <span class="badge">[O/L] SPIELER 2</span>
     </div>
-
-    <a class="home-link" href="./index.html">Zurück zu ArcadeGames</a>
   </main>
+
+  <aside>
+    <label for="sprache">Sprache auswahl</label>
+    <select id="sprache" name="sprache">
+      <option>Deutsch</option>
+      <option>Englisch</option>
+    </select>
+  </aside>
 
   <footer><p>&copy; 2026 ArcadeGames</p></footer>
 

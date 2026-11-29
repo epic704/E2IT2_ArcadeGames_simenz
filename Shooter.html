@@ -1,44 +1,50 @@
 <!DOCTYPE html>
 <html lang="de">
-    <head>
-        <!-- Zeichensatzkodierung festlegen -->
-        <meta charset="utf-8" />
-        <!-- Viewport festlegen -->
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <!-- Stylesheet laden (erst global, dann seitenspezifisch) -->
-        <link rel="stylesheet" href="./css/desian-global-style.css" type="text/css" />
-        <link rel="stylesheet" href="./css/Shooter-styles.css" type="text/css" />
-        <!-- Titel festlegen -->
-        <title>Shooter</title>
-        <!-- Seiten-Icon (Favicon) -->
-        <link rel="icon" href="./favicon.ico" type="image/x-icon" />
-    </head>
+<head>
+   <!-- Zeichensatzkodierung festlegen -->
+    <meta charset="utf-8" />
+    <!-- Viewport festlegen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Stylesheet laden (erst global, dann seitenspezifisch) -->
+    <link rel="stylesheet" href="./css/desian-global-style.css" type="text/css" />
+    <link rel="stylesheet" href="./css/Shooter-styles.css" type="text/css" />
+    <!-- Titel festlegen -->
+    <title>Shooter</title>
+    <!-- Seiten-Icon (Favicon) -->
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+</head>
 
 <body>
   <header>
     <h1 class="retro-title"><span class="line">Shooter</span></h1>
+    <nav>
+      <a href="./index.html">Zurück zur Haupt Seite</a>
+    </nav>
   </header>
 
   <main class="arcade-cabinet">
     <h2 class="retro-ueber"><span class="line">Spielstand</span></h2>
-
     <!-- Statusanzeige: wird vom JavaScript gefüllt -->
     <div id="status" class="game-header">Drücke auf "Spiel starten"</div>
-
     <!-- Spielfeld mit Startknopf, Ziel und Ergebnis -->
     <div id="spielfeld" aria-label="Shooter Spielfeld">
       <button id="knopf">Spiel starten</button>
       <div id="ziel"></div>
       <div id="ergebnis"></div>
     </div>
-
     <div class="game-footer">
       <span>[MAUS: ZIEL ANKLICKEN]</span>
       <span class="badge">DANEBEN = -LEBEN</span>
     </div>
-
-    <a class="home-link" href="./index.html">Zurück zu ArcadeGames</a>
   </main>
+
+  <aside>
+    <label for="sprache">Sprache auswahl</label>
+    <select id="sprache" name="sprache">
+      <option>Deutsch</option>
+      <option>Englisch</option>
+    </select>
+  </aside>
 
   <footer><p>&copy; 2026 ArcadeGames</p></footer>
 

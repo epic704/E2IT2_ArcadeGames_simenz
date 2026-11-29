@@ -18,16 +18,17 @@
 <body>
   <header>
     <h1 class="retro-title"><span class="line">Snake</span></h1>
+    <nav>
+      <a href="./index.html">Zurück zur Haupt Seite</a>
+    </nav>
   </header>
 
   <main class="arcade-cabinet">
     <h2 class="retro-ueber"><span class="line">Spielstand</span></h2>
-
     <div class="game-header">
       <div class="score">SCORE: <span>040</span></div>
       <div class="highscore">BEST: <span>120</span></div>
     </div>
-
     <div class="board" aria-label="Snake Spielfeld">
       <div class="snake" style="grid-column: 3; grid-row: 5;"></div>
       <div class="snake" style="grid-column: 4; grid-row: 5;"></div>
@@ -35,14 +36,19 @@
       <div class="snake-head" style="grid-column: 6; grid-row: 5;"></div>
       <div class="food" style="grid-column: 9; grid-row: 5;"></div>
     </div>
-
     <div class="game-footer">
       <span>[PFEILTASTEN]</span>
       <span class="badge">DEMO MODE</span>
     </div>
-
-    <a class="home-link" href="./index.html">Zurück zu ArcadeGames</a>
   </main>
+  
+  <aside>
+    <label for="sprache">Sprache auswahl</label>
+    <select id="sprache" name="sprache">
+      <option>Deutsch</option>
+      <option>Englisch</option>
+    </select>
+  </aside>
 
   <footer><p>&copy; 2026 ArcadeGames</p></footer>
 </body>

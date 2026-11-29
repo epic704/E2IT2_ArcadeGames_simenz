@@ -1,7 +1,9 @@
 body {
   grid-template-areas:
     "h h h"
+    "n n n"
     "m m m"
+    "a a a"
     "f f f";
   min-height: 100vh;
   align-content: center;
@@ -49,19 +51,14 @@ body {
 .purple { background: #d65bff; }
 .green  { background: #65e572; }
 
-.home-link {
-  display: inline-block;
-  padding: 10px 14px;
-  border: 1px solid rgba(247, 217, 255, 0.5);
-  border-radius: 8px;
-  color: #42f5e9;
-  font-size: clamp(0.55rem, 1.5vw, 0.75rem);
-  text-decoration: none;
-}
-
-.home-link:hover {
-  background: rgba(255, 90, 217, 0.16);
-  color: #fff;
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: #e5c7f5;
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
 }
 
 @media (max-width: 40em) {
@@ -69,6 +66,7 @@ body {
     grid-template-columns: 1fr;
     grid-template-areas:
       "h"
+      "n"
       "m"
       "f";
   }
