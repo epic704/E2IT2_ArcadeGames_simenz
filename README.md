@@ -10,11 +10,9 @@ Repository für die Entwiocklung des Web Projekts.
 ## TO-DO
 - Alles dokumentieren was der Code wo tut
 - Ping-Pong fertig mit javaskript machen
-- Mit CSS Optik machen
 - Punkte System erstellen
 - Höstpunkt zahlen anzeigen lassen für Jedes Spiel einzeln
 - Testen
-- Snack, Tetris und andere als Statische Seiten einbauen
 - Bei spielen wenn man auf dies geht eine vorschau öffnet wie bei wikipedia
 
 ## Erledigt
@@ -29,4 +27,8 @@ Repository für die Entwiocklung des Web Projekts.
 - CSS Grid
 - CSS Modular
 - Login Seite hochgeladen
+- Seite Behinderungs gerecht gemachet
+- CSS Optik Ping-Pong, Shooter gemacht
+- Tetris und Snack als Statische Seiten ohne Javaskript und Logi gemacht
+- Geschaut das einmal Verwendeter CSS Code nicht nochmals gecshrieben ist sonder vom entsprechenter seite aufgerufen wird
 - 
