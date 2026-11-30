@@ -1,27 +1,7 @@
-/* Seitenlayout wie bei Snake: Header, Main, Footer untereinander */
-body {
-  grid-template-areas:
-    "h h h"
-    "m m m"
-    "f f f";
-  min-height: 100vh;
-  align-content: center;
-}
-
 /* Spielkasten (gleich wie Snake, nur breiter) */
 .arcade-cabinet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
   width: min(100%, 860px);
-  min-width: 0; /* verhindert, dass das 800px-Spielfeld die Seite breiter macht */
 }
-
-.arcade-cabinet .retro-ueber {
-  margin: 0;
-}
-
 
 /* Rahmen um das Spielfeld: scrollt, falls der Bildschirm zu schmal ist */
 .spielfeld-rahmen {
@@ -34,16 +14,12 @@ body {
   position: relative;
   width: 800px;
   height: 600px;
-  border: 3px solid #f7a0ff;
-  border-radius: 8px;
-  background-color: #120327;
   /* Mittellinie und Raster wie bei Snake */
   background-image:
     linear-gradient(to right, transparent calc(50% - 2px), rgba(247, 217, 255, 0.35) calc(50% - 2px), rgba(247, 217, 255, 0.35) calc(50% + 2px), transparent calc(50% + 2px)),
     linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
-  box-shadow: 0 0 22px rgba(255, 90, 217, 0.25);
 }
 
 /* Ball */
@@ -80,45 +56,8 @@ body {
   gap: 12px;
 }
 
-.steuerung button {
-  padding: 12px 18px;
-  border: 3px solid #f7a0ff;
-  border-radius: 8px;
-  background-color: #120327;
-  color: #42f5e9;
-  font-family: "Press Start 2P", monospace;
-  font-size: clamp(0.55rem, 1.8vw, 0.8rem);
-  box-shadow: 0 0 16px rgba(255, 90, 217, 0.45);
-  cursor: pointer;
-}
-
-.steuerung button:hover {
-  background-color: #ff5ad9;
-  color: #fff;
-}
-
-.badge {
-  padding: 6px 8px;
-  border: 1px solid rgba(247, 217, 255, 0.4);
-  border-radius: 6px;
-  color: #42f5e9;
-  white-space: nowrap;
-}
-
 /* Handy-Ansicht */
 @media (max-width: 40em) {
-  body {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "h"
-      "m"
-      "f";
-  }
-
-  .arcade-cabinet {
-    padding: 20px 12px;
-  }
-
   .game-footer {
     flex-direction: column;
   }
