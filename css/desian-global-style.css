@@ -140,46 +140,16 @@ button:active {
   font-size: clamp(0.5rem, 1.5vw, 0.7rem);
 }
 
-.retro-title {
-  font-family: "Press Start 2P", monospace;
-  text-transform: uppercase;
-  font-size: clamp(1.5rem, 4vw, 4rem);
-  line-height: 0.9;
-  letter-spacing: 0.05em;
-  position: relative;
-  display: block;
-  color: #f7d9ff;
-  transform: skew(-6deg);
-  text-shadow:
-    4px 0 0 #000,
-    0 4px 0 #000,
-    -4px 0 0 #000,
-    0 -4px 0 #000,
-    6px 6px 0 #ff5ad9,
-    12px 12px 0 #8b2cff,
-    18px 18px 0 rgba(0, 0, 0, 0.28);
-  -webkit-text-stroke: 3px #f7f7ff;
-  filter: drop-shadow(0 0 16px rgba(255, 90, 217, 0.5));
-  background: linear-gradient(180deg, #fef7ff 0%, #f8c4ff 20%, #f6a9ff 50%, #f7a0ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.retro-title .line {
-  display: block;
-  margin-bottom: 0.2em;
-}
-
+/* ===== Retro-Schrift für Titel (h1) und Überschriften (h2) =====
+   Beide teilen sich fast alles, nur die Schriftgröße ist anders. */
+.retro-title,
 .retro-ueber {
   font-family: "Press Start 2P", monospace;
   text-transform: uppercase;
-  font-size: clamp(0.75rem, 2vw, 2rem);
   line-height: 0.9;
   letter-spacing: 0.05em;
   position: relative;
   display: block;
-  color: #f7d9ff;
   transform: skew(-6deg);
   text-shadow:
     4px 0 0 #000,
@@ -197,12 +167,80 @@ button:active {
   color: transparent;
 }
 
+.retro-title { font-size: clamp(1.5rem, 4vw, 4rem); }
+.retro-ueber { font-size: clamp(0.75rem, 2vw, 2rem); }
+
+.retro-title .line,
 .retro-ueber .line {
   display: block;
   margin-bottom: 0.2em;
 }
 
+/* ===== Spielseiten (Snake, Tetris, Shooter, Ping-Pong, Pac-Man) =====
+   Diese Seiten haben <body class="spiel-seite">. */
+body.spiel-seite {
+  grid-template-areas:
+    "h h h"
+    "n n n"
+    "m m m"
+    "a a a"
+    "f f f";
+  min-height: 100vh;
+  align-content: center;
+}
 
+/* Spielkasten: die Breite stellt jede Spielseite selbst ein */
+.arcade-cabinet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(100%, 520px);
+  min-width: 0; /* verhindert, dass ein breites Spielfeld die Seite breiter macht */
+}
+
+.arcade-cabinet .retro-ueber {
+  margin: 0;
+}
+
+/* Rahmen um jedes Spielfeld (.board bei Snake/Tetris/Pac-Man, #spielfeld bei Shooter/Ping-Pong) */
+.board,
+#spielfeld {
+  border: 3px solid #f7a0ff;
+  border-radius: 8px;
+  background-color: #120327;
+  box-shadow: 0 0 22px rgba(255, 90, 217, 0.25);
+}
+
+/* Hinweis-Kästchen unten rechts im Spielkasten */
+.badge {
+  padding: 6px 8px;
+  border: 1px solid rgba(247, 217, 255, 0.4);
+  border-radius: 6px;
+  color: #42f5e9;
+  white-space: nowrap;
+}
+
+/* Knöpfe im Arcade-Look (Shooter, Ping-Pong) */
+.arcade-knopf {
+  padding: 14px 20px;
+  border: 3px solid #f7a0ff;
+  border-radius: 8px;
+  background-color: #120327;
+  color: #42f5e9;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(0.6rem, 2vw, 0.9rem);
+  box-shadow: 0 0 16px rgba(255, 90, 217, 0.45);
+  cursor: pointer;
+}
+
+.arcade-knopf:hover {
+  border: 3px solid #f7a0ff;
+  background-color: #ff5ad9;
+  color: #fff;
+}
+
+/* ===== Handy-Ansicht ===== */
 @media (max-width: 40em) {
   nav label {
     font-size: 1.5em;
@@ -222,59 +260,26 @@ button:active {
     width: 100%;
     padding: 16px 12px;
   }
+
+  body.spiel-seite {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "h"
+      "n"
+      "m"
+      "a"
+      "f";
+  }
+
+  .arcade-cabinet {
+    padding: 20px 12px;
+  }
 }
 
-@media (max-width: 40em) {
-.retro-ueber {
-  font-family: "Press Start 2P", monospace;
-  text-transform: uppercase;
-  font-size: clamp(1rem, 3vw, 3rem);
-  line-height: 0.9;
-  letter-spacing: 0.05em;
-  position: relative;
-  display: block;
-  color: #f7d9ff;
-  transform: skew(-6deg);
-  text-shadow:
-    4px 0 0 #000,
-    0 4px 0 #000,
-    -4px 0 0 #000,
-    0 -4px 0 #000,
-    6px 6px 0 #ff5ad9,
-    12px 12px 0 #8b2cff,
-    18px 18px 0 rgba(0, 0, 0, 0.28);
-  -webkit-text-stroke: 2px #f7f7ff;
-  filter: drop-shadow(0 0 16px rgba(255, 90, 217, 0.5));
-  background: linear-gradient(180deg, #fef7ff 0%, #f8c4ff 20%, #f6a9ff 50%, #f7a0ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-}
-@media (min-width: 40em) and (max-width: 60em) {
-.retro-ueber {
-  font-family: "Press Start 2P", monospace;
-  text-transform: uppercase;
-  font-size: clamp(1rem, 3vw, 3rem);
-  line-height: 0.9;
-  letter-spacing: 0.05em;
-  position: relative;
-  display: block;
-  color: #f7d9ff;
-  transform: skew(-6deg);
-  text-shadow:
-    4px 0 0 #000,
-    0 4px 0 #000,
-    -4px 0 0 #000,
-    0 -4px 0 #000,
-    6px 6px 0 #ff5ad9,
-    12px 12px 0 #8b2cff,
-    18px 18px 0 rgba(0, 0, 0, 0.28);
-  -webkit-text-stroke: 2px #f7f7ff;
-  filter: drop-shadow(0 0 16px rgba(255, 90, 217, 0.5));
-  background: linear-gradient(180deg, #fef7ff 0%, #f8c4ff 20%, #f6a9ff 50%, #f7a0ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+/* Kleine und mittlere Bildschirme: Überschrift etwas größer, Umrandung dünner */
+@media (max-width: 60em) {
+  .retro-ueber {
+    font-size: clamp(1rem, 3vw, 3rem);
+    -webkit-text-stroke: 2px #f7f7ff;
+  }
 }

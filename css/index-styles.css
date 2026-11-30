@@ -1,29 +1,4 @@
-table {
-    margin: 0 auto;
-}
-
-ul {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    list-style: none;
-    padding: 0;
-}
-
-a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-    border-radius: 20px;
-}
-
+/* Highscore-Tabelle */
 table {
     width: 100%;
     margin: 0 auto;
@@ -36,6 +11,7 @@ td {
     font-size: clamp(0.75rem, 2vw, 1.125rem);
 }
 
+/* Spiele-Liste mit Icons */
 main ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
@@ -43,6 +19,7 @@ main ul {
     gap: 20px;
     width: 100%;
     margin: 0 auto;
+    padding: 0;
     list-style: none;
 }
 
@@ -80,7 +57,7 @@ main ul img {
         background-image: none;
         background: linear-gradient(90deg, #120327 0%, #2b0d47 40%, #3d1369 100%);
     }
-    
+
     main ul {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px 10px;

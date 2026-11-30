@@ -1,40 +1,13 @@
-body {
-  grid-template-areas:
-    "h h h"
-    "n n n"
-    "m m m"
-    "a a a"
-    "f f f";
-  min-height: 100vh;
-  align-content: center;
-}
-
-.arcade-cabinet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  width: min(100%, 520px);
-}
-
-.arcade-cabinet .retro-ueber {
-  margin: 0;
-}
-
 .board {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   grid-template-rows: repeat(10, minmax(0, 1fr));
   width: min(100%, 312px);
   aspect-ratio: 1;
-  border: 3px solid #f7a0ff;
-  border-radius: 8px;
-  background-color: #120327;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 10% 10%;
-  box-shadow: 0 0 22px rgba(255, 90, 217, 0.25);
 }
 
 .snake {
@@ -69,27 +42,4 @@ body {
   border-radius: 50%;
   background-color: #ff5ad9;
   box-shadow: 0 0 10px #ff5ad9;
-}
-
-.badge {
-  padding: 6px 8px;
-  border: 1px solid rgba(247, 217, 255, 0.4);
-  border-radius: 6px;
-  color: #42f5e9;
-  white-space: nowrap;
-}
-
-@media (max-width: 40em) {
-  body {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "h"
-      "n"
-      "m"
-      "f";
-  }
-
-  .arcade-cabinet {
-    padding: 20px 12px;
-  }
 }

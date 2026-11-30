@@ -1,25 +1,6 @@
-body {
-  grid-template-areas:
-    "h h h"
-    "n n n"
-    "m m m"
-    "a a a"
-    "f f f";
-  min-height: 100vh;
-  align-content: center;
-}
-
-.game {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+.arcade-cabinet {
   width: min(100%, 700px);
   padding: clamp(20px, 5vw, 40px);
-}
-
-.game .retro-ueber {
-  margin: 0;
 }
 
 .board {
@@ -28,14 +9,10 @@ body {
   grid-template-columns: repeat(10, var(--cell-size));
   grid-template-rows: repeat(20, var(--cell-size));
   padding: 2px;
-  border: 3px solid #f7a0ff;
-  border-radius: 8px;
-  background-color: #120327;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: var(--cell-size) var(--cell-size);
-  box-shadow: 0 0 22px rgba(255, 90, 217, 0.25);
 }
 
 .cell {
@@ -51,27 +28,8 @@ body {
 .purple { background: #d65bff; }
 .green  { background: #65e572; }
 
-.game-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  color: #e5c7f5;
-  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
-}
-
 @media (max-width: 40em) {
-  body {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "h"
-      "n"
-      "m"
-      "f";
-  }
-
-  .game {
+  .arcade-cabinet {
     padding: 20px 12px;
   }
 }

@@ -1,28 +1,8 @@
 @charset "utf-8";
 
-/* Seitenlayout wie bei Snake */
-body {
-  grid-template-areas:
-    "h h h"
-    "n n n"
-    "m m m"
-    "a a a"
-    "f f f";
-  min-height: 100vh;
-  align-content: center;
-}
-
 /* Spielkasten */
 .arcade-cabinet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
   width: min(100%, 600px);
-}
-
-.arcade-cabinet .retro-ueber {
-  margin: 0;
 }
 
 /* Leben-Anzeige in der Mitte vom Spielstand */
@@ -35,14 +15,10 @@ body {
   grid-template-columns: repeat(15, var(--cell));
   grid-template-rows: repeat(13, var(--cell));
   padding: 4px;
-  border: 3px solid #f7a0ff;
-  border-radius: 8px;
-  background-color: #120327;
   /* Ein kleiner Punkt in der Mitte jeder Zelle = die Punkte zum Einsammeln */
   background-image: radial-gradient(circle, #ffd6f5 0 2px, transparent 3px);
   background-size: var(--cell) var(--cell);
   background-position: 4px 4px;
-  box-shadow: 0 0 22px rgba(255, 90, 217, 0.25);
 }
 
 /* Wände: verdecken die Punkte darunter */
@@ -141,30 +117,4 @@ body {
 @keyframes zittern {
   from { transform: translateX(-1px); }
   to   { transform: translateX(1px); }
-}
-
-/* Hinweis-Kästchen unten rechts */
-.badge {
-  padding: 6px 8px;
-  border: 1px solid rgba(247, 217, 255, 0.4);
-  border-radius: 6px;
-  color: #42f5e9;
-  white-space: nowrap;
-}
-
-/* Handy-Ansicht */
-@media (max-width: 40em) {
-  body {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "h"
-      "n"
-      "m"
-      "a"
-      "f";
-  }
-
-  .arcade-cabinet {
-    padding: 20px 12px;
-  }
 }
