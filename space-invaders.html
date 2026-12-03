@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- Zeichensatzkodierung festlegen -->
+    <meta http-equiv="Content Type" content="text/html" charset="utf-8" />
+	<!-- Viewport festlegen -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">		
+	<!-- Stylesheet laden -->
+    <link rel="stylesheet" href="./css/desian-global-style.css">
+	<link rel="stylesheet" href="./css/space-invaders-styles.css" type="text/css" />	
+	<!-- Titel festlegen -->
+    <title>Space Invaders</title>
+    <!-- Seiten-Icon (Favicon) -->
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+</head>
+<body>
+    <div class="arcade-screen">
+    <!-- Punkteanzeige -->
+    <div class="hud-top">
+        <div>
+            <div>SCORE&lt;1&gt;</div>
+            <div class="score-value">0420</div>
+        </div>
+        <div>
+            <div>HI-SCORE</div>
+            <div class="score-value">9990</div>
+        </div>
+        <div>
+            <div>SCORE&lt;2&gt;</div>
+            <div class="score-value">0000</div>
+        </div>
+    </div>
+
+    <!-- Rotes UFO -->
+    <div class="ufo-row">
+        <div class="ufo"></div>
+    </div>
+
+    <!-- Alien-Armee -->
+    <div class="invaders-grid">
+        <div class="invader-row">
+            <div class="alien squid"></div><div class="alien squid"></div><div class="alien squid"></div>
+            <div class="alien squid"></div><div class="alien squid"></div><div class="alien squid"></div>
+            <div class="alien squid"></div><div class="alien squid"></div>
+        </div>
+            <div class="invader-row">
+            <div class="alien crab"></div><div class="alien crab"></div><div class="alien crab"></div>
+            <div class="alien crab"></div><div class="alien crab"></div><div class="alien crab"></div>
+            <div class="alien crab"></div><div class="alien crab"></div>
+        </div>
+        <div class="invader-row">
+            <div class="alien crab"></div><div class="alien crab"></div><div class="alien crab"></div>
+            <div class="alien crab"></div><div class="alien crab"></div><div class="alien crab"></div>
+            <div class="alien crab"></div><div class="alien crab"></div>
+        </div>
+        <div class="invader-row">
+            <div class="alien octopus"></div><div class="alien octopus"></div><div class="alien octopus"></div>
+            <div class="alien octopus"></div><div class="alien octopus"></div><div class="alien octopus"></div>
+            <div class="alien octopus"></div><div class="alien octopus"></div>
+        </div>
+        <div class="invader-row">
+            <div class="alien octopus"></div><div class="alien octopus"></div><div class="alien octopus"></div>
+            <div class="alien octopus"></div><div class="alien octopus"></div><div class="alien octopus"></div>
+            <div class="alien octopus"></div><div class="alien octopus"></div>
+        </div>
+    </div>
+
+    <!-- Eingefrorene Schüsse -->
+    <div class="playfield-middle">
+        <div class="laser-player"></div>
+        <div class="laser-alien"></div>
+    </div>
+
+    <!-- Schutzbunker -->
+    <div class="bunkers">
+        <div class="bunker"></div>
+        <div class="bunker"></div>
+        <div class="bunker"></div>
+        <div class="bunker"></div>
+    </div>
+
+    <!-- Spieler-Kanone -->
+    <div class="player-area">
+        <div class="player-ship"></div>
+    </div>
+
+    <!-- Leben und Münzen -->
+    <div class="hud-bottom">
+        <div class="lives">
+            <span>3</span>
+            <div class="mini-ship"></div>
+            <div class="mini-ship"></div>
+        </div>
+            <div>CREDIT 01</div>
+        </div>
+    </div>
+
+</body>
+</html>
