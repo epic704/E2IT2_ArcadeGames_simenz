@@ -10,6 +10,8 @@ var timer1;
 var speed1 = 100;
 var timer2;
 var leben;
+var punkte;
+var pruef = 0;
 
 function malePunkt(){
     // Echte Größe von Spielfeld und Ziel lesen (passt sich dem Bildschirm an)
@@ -42,6 +44,7 @@ $(document).ready(function() {
 	    malePunkt();
 	    maleStatus();
 	    leben = 100;
+		pruef = pruef + 1;
     })
    
     $("#ziel").click(function(event){
@@ -49,33 +52,24 @@ $(document).ready(function() {
 	    zaehler = zaehler + 1;
 	    //maleStatus();
 	    clearTimeout(timer2);
-
-	    if(leben == 0){
-	        clearTimeout(timer1)
-		    $("#ziel").hide();
-			var jetzt=new Date();
-	        stopzeit=jetzt.getTime();
-			spielzeit = (stopzeit - startzeit)/ 1000;
-			var erg="Sie haben "+ spielzeit +" Sekunden gebraucht";
-		    $("#ergebnis").html(erg).show();
-			$("#knopf").show().html("Erneut Spielen");
-			
-	    }
-	    else{
 	    //Kasten neu malen
-	    malePunkt();
-	    }
+		if (pruef == 1){
+			malePunkt();
+		}
     });
+	if (pruef == 1){
     $("#spielfeld").click(function(){
-	    if(leben == 0){
+	    if(leben <= 0){
 		    var jetzt=new Date();
 	        stopzeit=jetzt.getTime();
 			spielzeit = (stopzeit - startzeit)/ 1000;
-			var leg="Sie haben "+ spielzeit +" Sekunden überlebt bis sie gestorben sind";
+			punkte = 10000/(spielzeit/zaehler)
+			var leg="Sie haben " + spielzeit + " Sekunden überlebt bis sie gestorben sind und haben Ziele " + zaehler + " getroffen. Das sind " + punkte + "Punkte";
 		    $("#ergebnis").html(leg).show();
 			$("#knopf").show().html("Erneut Spielen");
 			clearTimeout(timer1)
 			$("#ziel").hide();
+			pruef = pruef - 1;
 	    }
 	    else{
 	        leben = leben - 5;
@@ -84,5 +78,6 @@ $(document).ready(function() {
 	    	}
 		}
     })
+}
 
 })	// end of document.ready
