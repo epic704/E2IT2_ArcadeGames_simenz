@@ -6,9 +6,10 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-areas: "h h h"
-                        "n n a"
-                        "m m m"
-                        "f f f";
+                       "n n n"
+                       "m m m"
+                       "a a a"
+                       "f f f";
   gap: 25px;
   place-items: center;
   min-height: 50vh;
@@ -80,7 +81,69 @@ main {
 aside {
   grid-area: a;
   background: linear-gradient(90deg, #120327 0%, #2b0d47 40%, #3d1369 100%);
-  border-radius: 20px; 
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+}
+
+aside label {
+  color: #e5c7f5;
+}
+
+aside select {
+  appearance: none;                 /* entfernt das Standard-Aussehen vom Browser */
+  padding: 8px 34px 8px 12px;
+  border: 2px solid #f7a0ff;
+  border-radius: 8px;
+  background-color: #120327;
+  /* kleiner Pfeil nach unten, als Bild direkt im CSS */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2342f5e9' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: #42f5e9;
+  font-family: inherit;             /* gleiche Pixelschrift wie die Seite */
+  font-size: inherit;
+  box-shadow: 0 0 12px rgba(255, 90, 217, 0.35);
+  cursor: pointer;
+}
+
+aside select:hover {
+  background-color: #2b0d47;
+}
+aside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+}
+
+aside label {
+  color: #e5c7f5;
+}
+
+aside select {
+  appearance: none;                 /* entfernt das Standard-Aussehen vom Browser */
+  padding: 8px 34px 8px 12px;
+  border: 2px solid #f7a0ff;
+  border-radius: 8px;
+  background-color: #120327;
+  /* kleiner Pfeil nach unten, als Bild direkt im CSS */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2342f5e9' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: #42f5e9;
+  font-family: inherit;             /* gleiche Pixelschrift wie die Seite */
+  font-size: inherit;
+  box-shadow: 0 0 12px rgba(255, 90, 217, 0.35);
+  cursor: pointer;
+}
+
+aside select:hover {
+  background-color: #2b0d47;
 }
 
 footer {
