@@ -31,6 +31,7 @@ var texte = {
         spiel_starten: "Spiel starten",
         nav_games: "Games",
         nav_highscore: "Highscore",
+        nav_startseite: "Startseite",
 
         // Startseite
         willkommen_1: "Herzlich",
@@ -165,6 +166,7 @@ var texte = {
         spiel_starten: "Start game",
         nav_games: "Games",
         nav_highscore: "Highscore",
+        nav_startseite: "Home",
 
         // Startseite
         willkommen_1: "A warm",
