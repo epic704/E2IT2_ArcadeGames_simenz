@@ -1,0 +1,145 @@
+@charset "utf-8";
+
+/* Breiter Spielkasten: Formular und Infos nebeneinander */
+.arcade-cabinet.kontakt {
+  width: min(100%, 960px);
+}
+
+.kontakt-intro {
+  max-width: 60ch;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+/* Zwei Spalten: Formular breiter als die Infos */
+.kontakt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+}
+
+/* Karten wie bei der Login-Seite */
+.kontakt-karte {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 2px solid #ff5ad9;
+  border-radius: 14px;
+  background: rgba(18, 3, 39, 0.65);
+  box-shadow: 0 0 18px rgba(255, 90, 217, 0.2);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+.kontakt-karte h3,
+.kontakt-karte h4 {
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.7;
+}
+
+.kontakt-karte h3 {
+  margin: 0 0 12px;
+  color: #f7a0ff;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+}
+
+.kontakt-karte h4 {
+  margin: 18px 0 8px;
+  color: #42f5e9;
+  font-size: clamp(0.55rem, 1.6vw, 0.7rem);
+}
+
+.kontakt-karte p,
+.kontakt-karte ul {
+  margin: 0 0 8px;
+}
+
+.kontakt-karte ul {
+  padding-left: 1.4em;
+}
+
+/* Formular */
+.kontakt-karte form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kontakt-karte label {
+  margin-top: 8px;
+  color: #f7d9ff;
+  font-weight: bold;
+}
+
+.kontakt-karte input[type="text"],
+.kontakt-karte input[type="email"],
+.kontakt-karte select,
+.kontakt-karte textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid #8b2cff;
+  border-radius: 6px;
+  background: #160625;
+  color: white;
+  font: 16px Arial, sans-serif;
+}
+
+.kontakt-karte textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.kontakt-karte input:focus,
+.kontakt-karte select:focus,
+.kontakt-karte textarea:focus {
+  outline: 2px solid #ff5ad9;
+  border-color: #ff5ad9;
+}
+
+/* Ungültige Felder erst markieren, wenn man schon etwas eingegeben hat */
+.kontakt-karte input:not(:placeholder-shown):invalid,
+.kontakt-karte textarea:not(:placeholder-shown):invalid {
+  border-color: #ff4d6d;
+}
+
+/* Kästchen für die Zustimmung: Kästchen links, Text rechts */
+.kontakt-zustimmung {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.kontakt-zustimmung input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #ff5ad9;
+}
+
+.kontakt-zustimmung label {
+  margin-top: 0;
+  font-weight: normal;
+}
+
+.kontakt-karte button {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+@media (max-width: 40em) {
+  .kontakt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kontakt-karte {
+    padding: 20px 14px;
+  }
+}

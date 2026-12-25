@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- Zeichensatzkodierung festlegen -->
+    <meta charset="utf-8" />
+    <!-- Viewport festlegen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kontakt zu ArcadeGames: Fragen, Fehler melden oder Feedback geben.">
+    <!-- Stylesheet laden (erst global, dann seitenspezifisch) -->
+    <link rel="stylesheet" href="./css/desian-global-style.css" type="text/css" />
+    <link rel="stylesheet" href="./css/kontakt-styles.css" type="text/css" />
+    <!-- Titel festlegen -->
+    <title>Kontakt | ArcadeGames</title>
+    <!-- Seiten-Icon (Favicon) -->
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+</head>
+
+<body class="spiel-seite">
+  <header>
+    <h1 class="retro-title"><span class="line">Kontakt</span></h1>
+    <nav>
+      <a href="./index.html">Zurück zur Haupt Seite</a>
+    </nav>
+  </header>
+
+  <main class="arcade-cabinet kontakt">
+    <h2 class="retro-ueber"><span class="line">Schreib uns</span></h2>
+    <p class="kontakt-intro">Du hast eine Frage zu einem Spiel, einen Fehler gefunden oder eine Idee für ein neues Spiel? Schreib uns eine Nachricht.</p>
+
+    <div class="kontakt-grid">
+      <!-- Kontaktformular -->
+      <section class="kontakt-karte" aria-labelledby="formular-titel">
+        <h3 id="formular-titel">Nachricht senden</h3>
+        <!-- Das Formular öffnet das Mailprogramm des Besuchers.
+             TODO: kontakt@example.com durch die eigene E-Mail-Adresse ersetzen. -->
+        <form action="mailto:kontakt@example.com?subject=ArcadeGames%20Kontakt" method="post" enctype="text/plain">
+          <label for="kontakt-name">Name</label>
+          <input type="text" id="kontakt-name" name="Name" placeholder=" " autocomplete="name" minlength="2" required>
+
+          <label for="kontakt-email">E-Mail-Adresse</label>
+          <input type="email" id="kontakt-email" name="E-Mail" placeholder=" " autocomplete="email" required>
+
+          <label for="kontakt-thema">Worum geht es?</label>
+          <select id="kontakt-thema" name="Thema">
+            <option>Frage zu einem Spiel</option>
+            <option>Fehler melden</option>
+            <option>Idee oder Feedback</option>
+            <option>Sonstiges</option>
+          </select>
+
+          <label for="kontakt-nachricht">Nachricht</label>
+          <textarea id="kontakt-nachricht" name="Nachricht" placeholder=" " rows="6" minlength="10" maxlength="1000" required></textarea>
+
+          <div class="kontakt-zustimmung">
+            <input type="checkbox" id="kontakt-zustimmung" name="Zustimmung" required>
+            <label for="kontakt-zustimmung">Ich bin damit einverstanden, dass meine Angaben zur Beantwortung meiner Nachricht verwendet werden.</label>
+          </div>
+
+          <button type="submit" class="arcade-knopf">Nachricht senden</button>
+        </form>
+      </section>
+
+      <!-- Infos neben dem Formular -->
+      <section class="kontakt-karte" aria-labelledby="info-titel">
+        <h3 id="info-titel">Gut zu wissen</h3>
+        <p>ArcadeGames ist ein Schulprojekt (Kurs E2IT2). Alle Spiele laufen direkt im Browser.</p>
+
+        <h4>Zuerst nachschauen</h4>
+        <p>Viele Fragen beantwortet schon die Spielanleitung:</p>
+        <ul>
+          <li><a href="./Shooter.html#anleitung-titel">Shooter</a></li>
+          <li><a href="./Ping-Pong.html#anleitung-titel">Ping-Pong</a></li>
+          <li><a href="./Snack.html#anleitung-titel">Snake</a></li>
+          <li><a href="./Tetris.html#anleitung-titel">Tetris</a></li>
+          <li><a href="./Pac-Man.html#anleitung-titel">Pac-Man</a></li>
+          <li><a href="./space-invaders.html#anleitung-titel">Space Invaders</a></li>
+        </ul>
+
+        <h4>Fehler melden</h4>
+        <p>Nenne bitte das Spiel, deinen Browser (z. B. Chrome oder Firefox) und was du gemacht hast, bevor der Fehler kam.</p>
+      </section>
+    </div>
+  </main>
+
+  <aside>
+    <label for="sprache">Sprache auswahl</label>
+    <select id="sprache" name="sprache">
+      <option>Deutsch</option>
+      <option>Englisch</option>
+    </select>
+  </aside>
+
+  <footer><p>&copy; 2026 ArcadeGames</p></footer>
+</body>
+</html>

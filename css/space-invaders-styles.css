@@ -13,10 +13,23 @@ body {
     align-items: center;
     min-height: 100vh;
     user-select: none;
+    /* Spielfeld und Anleitung stehen untereinander */
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 0;
+    box-sizing: border-box;
+}
+
+/* Die Anleitung soll genauso breit wie das Spielfeld sein */
+.anleitung {
+    max-width: 600px;
+    background: #120327;   /* deckend, weil hier das helle Seitenbild durchscheinen würde */
+    user-select: text;
 }
 
 .arcade-screen {
     width: 600px;
+    max-width: 100%;   /* schrumpft auf kleinen Bildschirmen wie vorher in der Zeilen-Anordnung */
     height: 700px;
     border: 4px solid #333;
     padding: 20px;
