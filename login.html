@@ -15,53 +15,55 @@
             <span class="line">ArcadeGames Login</span>
         </h1>
         <nav>
-            <a href="./index.html">Zurück zur Haupt Seite</a>
+            <a href="./index.html" data-i18n="zurueck_haupt">Zurück zur Haupt Seite</a>
         </nav>
     </header>
     <main class="auth-main">
         <h2 class="retro-ueber">
-            <span class="line">Anmeldebereich</span>
+            <span class="line" data-i18n="lo_bereich">Anmeldebereich</span>
         </h2>
         <div class="auth-cards">
             <section class="auth-card" aria-labelledby="login-title">
                 <h3 id="login-title">Login</h3>
-                <p class="auth-description">Schön dass du da bist!</p>
+                <p class="auth-description" data-i18n="lo_schoen">Schön dass du da bist!</p>
                 <form action="#" method="post">
-                    <label for="login-email">E-Mail-Adresse</label>
+                    <label for="login-email" data-i18n="ko_email">E-Mail-Adresse</label>
                     <input type="email" id="login-email" name="email" autocomplete="email" required>
-                    <label for="login-password">Passwort</label>
+                    <label for="login-password" data-i18n="lo_passwort">Passwort</label>
                     <input type="password" id="login-password" name="password" autocomplete="current-password" required>
-                    <button type="submit">Einloggen</button>
+                    <button type="submit" data-i18n="lo_einloggen">Einloggen</button>
                 </form>
             </section>
             <section class="auth-card" aria-labelledby="register-title">
-                <h3 id="register-title">Konto erstellen</h3>
-                <p class="auth-description">ArcadeGames-Account erstellen</p>
+                <h3 id="register-title" data-i18n="lo_konto">Konto erstellen</h3>
+                <p class="auth-description" data-i18n="lo_konto_p">ArcadeGames-Account erstellen</p>
                 <form action="#" method="post">
-                    <label for="register-username">Spielername</label>
+                    <label for="register-username" data-i18n="lo_spielername">Spielername</label>
                     <input type="text" id="register-username" name="username" autocomplete="username" minlength="3" required>
-                    <label for="register-email">E-Mail-Adresse</label>
+                    <label for="register-email" data-i18n="ko_email">E-Mail-Adresse</label>
                     <input type="email" id="register-email" name="email" autocomplete="email" required>
-                    <label for="register-password">Passwort</label>
+                    <label for="register-password" data-i18n="lo_passwort">Passwort</label>
                     <input type="password" id="register-password" name="password" autocomplete="new-password" minlength="8" required>
-                    <label for="register-password-confirm">Passwort wiederholen</label>
+                    <label for="register-password-confirm" data-i18n="lo_wiederholen">Passwort wiederholen</label>
                     <input type="password" id="register-password-confirm" name="password-confirm" autocomplete="new-password" minlength="8" required>
-                    <button type="submit">Konto erstellen</button>
+                    <button type="submit" data-i18n="lo_konto">Konto erstellen</button>
                 </form>
             </section>
         </div>
     </main>
 
     <aside>
-        <label for="sprache">Sprache auswahl</label>
+        <label for="sprache" data-i18n="sprache_label">Sprache auswahl</label>
         <select id="sprache" name="sprache">
-            <option>Deutsch</option>
-            <option>Englisch</option>
+            <option value="de">Deutsch</option>
+            <option value="en">English</option>
         </select>
     </aside>
 
     <footer>
-        <p>&copy; 2026 ArcadeGames &middot; <a href="./kontakt.html">Kontakt</a></p>
+        <p>&copy; 2026 ArcadeGames &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
     </footer>
+  <script src="./javaskript/jquery-3.6.0.min.js"></script>
+  <script src="./javaskript/sprache.js"></script>
 </body>
 </html>
