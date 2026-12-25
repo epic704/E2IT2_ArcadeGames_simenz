@@ -19,12 +19,12 @@
   <header>
     <h1 class="retro-title"><span class="line">Snake</span></h1>
     <nav>
-      <a href="./index.html">Zurück zur Haupt Seite</a>
+      <a href="./index.html" data-i18n="zurueck_haupt">Zurück zur Haupt Seite</a>
     </nav>
   </header>
 
   <main class="arcade-cabinet">
-    <h2 class="retro-ueber"><span class="line">Spielstand</span></h2>
+    <h2 class="retro-ueber"><span class="line" data-i18n="spielstand">Spielstand</span></h2>
     <div class="game-header">
       <div class="score">SCORE: <span>040</span></div>
       <div class="highscore">BEST: <span>120</span></div>
@@ -37,42 +37,44 @@
       <div class="food" style="grid-column: 9; grid-row: 5;"></div>
     </div>
     <div class="game-footer">
-      <span>[PFEILTASTEN]</span>
+      <span data-i18n="pfeiltasten">[PFEILTASTEN]</span>
       <span class="badge">DEMO MODE</span>
     </div>
 
     <!-- Spielanleitung -->
     <section class="anleitung" aria-labelledby="anleitung-titel">
-      <h3 id="anleitung-titel">Spielanleitung</h3>
-      <p class="anleitung-status">Diese Seite zeigt zurzeit nur das Spielfeld als Vorschau. Die Steuerung ist noch nicht aktiv. So wird das Spiel später gespielt:</p>
-      <h4>Ziel</h4>
-      <p>Friss so viel Futter (pinker Punkt) wie möglich. Mit jedem Futter wird die Schlange länger und du bekommst Punkte.</p>
-      <h4>Steuerung</h4>
+      <h3 id="anleitung-titel" data-i18n="spielanleitung">Spielanleitung</h3>
+      <p class="anleitung-status" data-i18n="anleitung_demo">Diese Seite zeigt zurzeit nur das Spielfeld als Vorschau. Die Steuerung ist noch nicht aktiv. So wird das Spiel später gespielt:</p>
+      <h4 data-i18n="ziel">Ziel</h4>
+      <p data-i18n="sn_ziel">Friss so viel Futter (pinker Punkt) wie möglich. Mit jedem Futter wird die Schlange länger und du bekommst Punkte.</p>
+      <h4 data-i18n="steuerung">Steuerung</h4>
       <table>
         <tbody>
-          <tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></th><td>Schlange nach oben, unten, links oder rechts lenken</td></tr>
+          <tr><th scope="row"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></th><td data-i18n="sn_steuerung">Schlange nach oben, unten, links oder rechts lenken</td></tr>
         </tbody>
       </table>
-      <h4>Regeln</h4>
+      <h4 data-i18n="regeln">Regeln</h4>
       <ol>
-        <li>Die Schlange bewegt sich von allein weiter. Du bestimmst nur die Richtung.</li>
-        <li>Fahre mit dem hellen Kopf auf das Futter. Die Schlange wächst, und dein Score steigt.</li>
-        <li>Das Spiel ist vorbei, wenn die Schlange an die Wand oder in sich selbst fährt.</li>
-        <li>Dein bester Wert steht oben bei <strong>BEST</strong>.</li>
+        <li data-i18n="sn_r1">Die Schlange bewegt sich von allein weiter. Du bestimmst nur die Richtung.</li>
+        <li data-i18n="sn_r2">Fahre mit dem hellen Kopf auf das Futter. Die Schlange wächst, und dein Score steigt.</li>
+        <li data-i18n="sn_r3">Das Spiel ist vorbei, wenn die Schlange an die Wand oder in sich selbst fährt.</li>
+        <li data-i18n="sn_r4">Dein bester Wert steht oben bei <strong>BEST</strong>.</li>
       </ol>
-      <h4>Tipp</h4>
-      <p>Plane deinen Weg im Voraus. Je länger die Schlange wird, desto weniger Platz hast du zum Wenden.</p>
+      <h4 data-i18n="tipp">Tipp</h4>
+      <p data-i18n="sn_tipp">Plane deinen Weg im Voraus. Je länger die Schlange wird, desto weniger Platz hast du zum Wenden.</p>
     </section>
   </main>
   
   <aside>
-    <label for="sprache">Sprache auswahl</label>
+    <label for="sprache" data-i18n="sprache_label">Sprache auswahl</label>
     <select id="sprache" name="sprache">
-      <option>Deutsch</option>
-      <option>Englisch</option>
+      <option value="de">Deutsch</option>
+      <option value="en">English</option>
     </select>
   </aside>
 
-  <footer><p>&copy; 2026 ArcadeGames &middot; <a href="./kontakt.html">Kontakt</a></p></footer>
+  <footer><p>&copy; 2026 ArcadeGames &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p></footer>
+  <script src="./javaskript/jquery-3.6.0.min.js"></script>
+  <script src="./javaskript/sprache.js"></script>
 </body>
 </html>

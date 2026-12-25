@@ -12,8 +12,8 @@
     <body>
         <header>
             <h1 class="retro-title">
-                <span class="line"> Herzlich </span>
-                <span class="line"> Willkommen zu </span>
+                <span class="line" data-i18n="willkommen_1"> Herzlich </span>
+                <span class="line" data-i18n="willkommen_2"> Willkommen zu </span>
                 <span class="line"> ArcadeGames</span>
             </h1>
             <nav>
@@ -25,36 +25,36 @@
                 </label>
                 <ul class="ul-in-nav">
                     <li>
-                        <a href="#games">Games</a>
+                        <a href="#games" data-i18n="nav_games">Games</a>
                     </li>
                     <li>
-                        <a href="#highscore">Highscore</a>
+                        <a href="#highscore" data-i18n="nav_highscore">Highscore</a>
                     </li>
                     <li>
                         <a href="./login.html">Login</a>
                     </li>
                     <li>
-                        <a href="./kontakt.html">Kontakt</a>
+                        <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a>
                     </li>
                 </ul>
             </nav>
         </header>
         <aside>
-            <label for="sprache">Sprache auswahl</label>
+            <label for="sprache" data-i18n="sprache_label">Sprache auswahl</label>
             <select id="sprache" name="sprache">
-                <option>Deutsch</option>
-                <option>Englisch</option>
+                <option value="de">Deutsch</option>
+                <option value="en">English</option>
             </select>
         </aside>
         <main>
             <h2 class="retro-ueber">
                 <span class="line">ArcadeGames</span>
             </h2>
-            <p class="pixel-text">Willkommen bei ArcadeGames! Hier erwartet dich eine Sammlung klassischer Arcade-Spiele im Retro-Neon-Look: von Ping-Pong und Tetris bis zu Snake und einem Shooter. Alle Spiele laufen direkt im Browser, ohne Download und ohne Anmeldung.</p>
-            <p class="pixel-text">So geht's: Wähle unten bei „Games“ ein Spiel aus. Auf jeder Spielseite findest du eine kurze Anleitung mit der Steuerung. Danach sammelst du Punkte und kannst dich in der Highscore-Liste mit den besten Ergebnissen vergleichen.</p>
-            <p class="pixel-text">Die Sammlung wächst: Einige Spiele sind schon spielbar, andere kommen nach und nach dazu. Fragen oder Ideen? Schreib uns über die Kontakt-Seite.</p>
+            <p class="pixel-text" data-i18n="index_p1">Willkommen bei ArcadeGames! Hier erwartet dich eine Sammlung klassischer Arcade-Spiele im Retro-Neon-Look: von Ping-Pong und Tetris bis zu Snake und einem Shooter. Alle Spiele laufen direkt im Browser, ohne Download und ohne Anmeldung.</p>
+            <p class="pixel-text" data-i18n="index_p2">So geht's: Wähle unten bei „Games“ ein Spiel aus. Auf jeder Spielseite findest du eine kurze Anleitung mit der Steuerung. Danach sammelst du Punkte und kannst dich in der Highscore-Liste mit den besten Ergebnissen vergleichen.</p>
+            <p class="pixel-text" data-i18n="index_p3">Die Sammlung wächst: Einige Spiele sind schon spielbar, andere kommen nach und nach dazu. Fragen oder Ideen? Schreib uns über die Kontakt-Seite.</p>
             <h2 id="games" class="retro-ueber">
-                <span class="line">Games</span>
+                <span class="line" data-i18n="nav_games">Games</span>
             </h2>
             <ul>
                 <li>
@@ -95,19 +95,19 @@
                 </li>
             </ul>
             <h2 id="highscore" class="retro-ueber">
-                <span class="line">Highscore</span>
+                <span class="line" data-i18n="nav_highscore">Highscore</span>
             </h2>
             <table>
                 <tr>
-                    <td>Spiel</td>
-                    <td>Punkte</td>
+                    <td data-i18n="tabelle_spiel">Spiel</td>
+                    <td data-i18n="tabelle_punkte">Punkte</td>
                 </tr>
                 <tr>
                     <td>Ping-Pong</td>
                     <td class="highscore"><span>47</span></td>
                 </tr>
                 <tr>
-                    <td>Aktionspiel</td>
+                    <td data-i18n="aktionspiel">Aktionspiel</td>
                     <td class="highscore"><span>678</span></td>
                 </tr>
                 <tr>
@@ -129,10 +129,11 @@
             </table>
         </main>
         <footer>
-            <p>&copy; 2026 ArcadeGames &middot; <a href="./kontakt.html">Kontakt</a></p>
+            <p>&copy; 2026 ArcadeGames &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
         </footer>
 
         <script src="./javaskript/jquery-3.6.0.min.js"> </script>
+  <script src="./javaskript/sprache.js"></script>
         <script src="./javaskript/index-skript.js"></script>
     </body>
 </html>
