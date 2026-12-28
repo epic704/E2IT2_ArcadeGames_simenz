@@ -22,13 +22,16 @@ var punkte1 = 0;
 var punkte2 = 0;
 var sb = 8;                                 // Schrittweite der Schläger pro Spielschritt
 var gewinnpunkte = 5;                       // Wer zuerst so viele Punkte hat, gewinnt
+var modus = 2;                              // 1 = allein gegen den Computer, 2 = zwei Spieler
+var ki_speed = 5;                           // wie schnell der Computer-Schläger fährt (kleiner = leichter)
+var ki_fehler = 0;                          // wie weit der Computer danebenzielt (wird immer neu ausgewürfelt)
 
 // ===== Spielzustand =====
 var timer;                                  // die Spielschleife (setInterval)
 var pause;                                  // die kurze Pause nach einem Punkt (setTimeout)
 var laeuft = false;                         // true, solange der Ball fliegt
 var spielende = false;                      // true, wenn jemand gewonnen hat
-var tasten = { W: false, S: false, O: false, L: false };   // welche Tasten gerade gedrückt sind
+var tasten = { W: false, S: false, O: false, L: false, ARROWUP: false, ARROWDOWN: false };   // welche Tasten gerade gedrückt sind
 
 // Zeichnet Ball und Schläger an ihre aktuelle Position
 function zeichne() {
@@ -44,6 +47,7 @@ function ballAnstoss(richtung) {
     ball_speed = ball_start_speed;
     ballrichtung_x = richtung;
     ballrichtung_y = (Math.random() < 0.5 ? -1 : 1) * (0.3 + Math.random() * 0.5);   // leicht schräg
+    ki_fehler = (Math.random() * 2 - 1) * 30;
 }
 
 // Meldung unter den Knöpfen (leer = nichts anzeigen)
@@ -51,12 +55,34 @@ function zeigeMeldung(text) {
     $("#meldung").html(text);
 }
 
+// Der Computer steuert Schläger 2: Er fährt dem Ball nach, aber nur mit begrenzter Geschwindigkeit
+function computerSchlaeger() {
+    var ziel;
+    if (ballrichtung_x > 0) {
+        ziel = ball_y + ballgross_y/2 + ki_fehler;   // Ball kommt auf ihn zu: folgen (mit kleinem Fehler)
+    } else {
+        ziel = spielfeld_y/2;                        // Ball fliegt weg: zurück zur Mitte
+    }
+    var mitte = s2_y + s2gross_y/2;
+    if (ziel < mitte - 6) {                          // 6 Pixel Toleranz, damit er nicht zittert
+        s2_y = s2_y - ki_speed;
+    } else if (ziel > mitte + 6) {
+        s2_y = s2_y + ki_speed;
+    }
+}
+
 // Schläger bewegen, solange die Taste gedrückt ist (so können beide Spieler gleichzeitig fahren)
 function bewegeSchlaeger() {
-    if (tasten.W) { s1_y = s1_y - sb; }
-    if (tasten.S) { s1_y = s1_y + sb; }
-    if (tasten.O) { s2_y = s2_y - sb; }
-    if (tasten.L) { s2_y = s2_y + sb; }
+    // Spieler 1: W/S, im Modus "1 Spieler" zusätzlich die Pfeiltasten
+    if (tasten.W || (modus == 1 && tasten.ARROWUP)) { s1_y = s1_y - sb; }
+    if (tasten.S || (modus == 1 && tasten.ARROWDOWN)) { s1_y = s1_y + sb; }
+    // Spieler 2: der Computer oder die Tasten O/L
+    if (modus == 1) {
+        computerSchlaeger();
+    } else {
+        if (tasten.O) { s2_y = s2_y - sb; }
+        if (tasten.L) { s2_y = s2_y + sb; }
+    }
     // nicht aus dem Spielfeld fahren
     s1_y = Math.max(0, Math.min(spielfeld_y - s1gross_y, s1_y));
     s2_y = Math.max(0, Math.min(spielfeld_y - s2gross_y, s2_y));
@@ -75,6 +101,7 @@ function pruefeSchlaeger() {
         // Trefferstelle bestimmt den Winkel: Mitte = gerade, Rand = schräg
         ballrichtung_y = (ball_mitte - (s1_y + s1gross_y/2)) / (s1gross_y/2);
         ball_speed = Math.min(ball_max_speed, ball_speed + 0.5);
+        ki_fehler = (Math.random() * 2 - 1) * 30;   // Computer zielt diesmal etwas daneben
     }
 
     // Schläger 2 (rechts): seine linke Kante liegt bei spielfeld_x - s2_x - s2gross_x
@@ -104,7 +131,7 @@ function punkt(nummer) {
 
     if (punkte1 >= gewinnpunkte || punkte2 >= gewinnpunkte) {
         spielende = true;
-        zeigeMeldung(t("pp_gewinnt" + nummer));
+        zeigeMeldung(t("pp_gewinnt" + nummer + (modus == 1 ? "_solo" : "")));
         $("#play").html(t("pp_nochmal"));
         return;
     }
@@ -151,6 +178,28 @@ function starteSchleife() {
     timer = setInterval(schritt, 16);
 }
 
+// Beschriftungen und Knöpfe passend zum Modus (ruft die Übersetzung aus sprache.js neu auf)
+function aktualisiereBeschriftung() {
+    var solo = (modus == 1);
+    $(".game-header .score").attr("data-i18n-text", solo ? "spieler1_solo" : "spieler1_label");
+    $(".game-header .highscore").attr("data-i18n-text", solo ? "spieler2_solo" : "spieler2_label");
+    $(".game-footer span").eq(0).attr("data-i18n", solo ? "pp_footer1_solo" : "pp_footer1");
+    $(".game-footer span").eq(1).attr("data-i18n", solo ? "pp_footer2_solo" : "pp_footer2");
+    $("#modus1").toggleClass("aktiv", solo).attr("aria-pressed", solo);
+    $("#modus2").toggleClass("aktiv", !solo).attr("aria-pressed", !solo);
+    setSprache(aktuelleSprache);
+}
+
+// Modus wechseln: das laufende Spiel wird dabei zurückgesetzt
+function setzeModus(neu) {
+    if (modus == neu) {
+        return;
+    }
+    modus = neu;
+    zuruecksetzen();
+    aktualisiereBeschriftung();
+}
+
 // Alles auf Anfang
 function zuruecksetzen() {
     clearInterval(timer);
@@ -183,6 +232,11 @@ $(document).ready(function() {
         var key = event.key.toUpperCase();
         if (key in tasten) {
             tasten[key] = true;
+            if (key == "ARROWUP" || key == "ARROWDOWN") {
+                if (modus == 1) {
+                    event.preventDefault();   // sonst scrollt die Seite beim Spielen
+                }
+            }
         }
     });
     $(document).keyup(function(event) {
@@ -207,5 +261,14 @@ $(document).ready(function() {
     $("#reset").click(function() {
         $(this).blur();
         zuruecksetzen();
+    });
+
+    $("#modus1").click(function() {
+        $(this).blur();
+        setzeModus(1);
+    });
+    $("#modus2").click(function() {
+        $(this).blur();
+        setzeModus(2);
     });
 })	// end of document.ready
