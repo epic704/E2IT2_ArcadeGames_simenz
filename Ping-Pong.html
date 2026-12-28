@@ -38,6 +38,11 @@
         <div id="s2"></div>
       </div>
     </div>
+    <!-- Modus wählen: allein gegen den Computer oder zu zweit -->
+    <div class="steuerung modus-wahl">
+      <button id="modus1" class="arcade-knopf" aria-pressed="false" data-i18n="pp_modus1">1 Spieler</button>
+      <button id="modus2" class="arcade-knopf aktiv" aria-pressed="true" data-i18n="pp_modus2">2 Spieler</button>
+    </div>
     <!-- Knöpfe zum Starten und Zurücksetzen -->
     <div class="steuerung">
       <button id="play" class="arcade-knopf" data-i18n="spiel_starten">Spiel starten</button>
@@ -47,11 +52,12 @@
       <span data-i18n="pp_footer1">[W/S] SPIELER 1</span>
       <span class="badge" data-i18n="pp_footer2">[O/L] SPIELER 2</span>
     </div>
+    <!-- Meldung am Spielende -->
+    <p id="meldung" aria-live="polite"></p> 
 
     <!-- Spielanleitung -->
     <section class="anleitung" aria-labelledby="anleitung-titel">
       <h3 id="anleitung-titel" data-i18n="spielanleitung">Spielanleitung</h3>
-      <p class="anleitung-status" data-i18n="pp_status">Hinweis: In dieser Version bewegen sich die Schläger schon. Ball, Punktezählung und der Knopf „Spiel starten“ sind noch in Arbeit. Die Regeln unten beschreiben das fertige Spiel.</p>
       <h4 data-i18n="ziel">Ziel</h4>
       <p data-i18n="pp_ziel">Spiele den Ball so, dass dein Gegner ihn nicht mehr erreicht. Wer zuerst die meisten Punkte hat, gewinnt.</p>
       <h4 data-i18n="steuerung">Steuerung</h4>
@@ -68,6 +74,7 @@
         <li data-i18n="pp_r3">Triff den Ball mit deinem Schläger, damit er zurückfliegt.</li>
         <li data-i18n="pp_r4">Fliegt der Ball an deinem Schläger vorbei, bekommt dein Gegner einen Punkt. Der Punktestand steht oben.</li>
         <li data-i18n="pp_r5">Mit <strong>Zurücksetzen</strong> beginnt das Spiel von vorn.</li>
+        <li data-i18n="pp_r6">Im Modus <strong>1 Spieler</strong> spielst du allein gegen den Computer. Du steuerst den linken Schläger mit W/S oder mit den Pfeiltasten ↑/↓.</li>
       </ol>
       <h4 data-i18n="tipp">Tipp</h4>
       <p data-i18n="pp_tipp">Bewege den Schläger schon früh in die Richtung, in die der Ball fliegt. Wer zu spät reagiert, verliert den Punkt.</p>
