@@ -21,7 +21,14 @@ var s2_y = spielfeld_y/2 - s2gross_y/2;
 var punkte1 = 0;
 var punkte2 = 0;
 var sb = 8;                                 // Schrittweite der Schläger pro Spielschritt
-var gewinnpunkte = 5;                       // Wer zuerst so viele Punkte hat, gewinnt
+var gewinnpunkte_zwei = 5;                  // 2 Spieler: Wer zuerst so viele Punkte hat, gewinnt
+var gewinnpunkte_solo = 10;                 // 1 Spieler: Wer zuerst so viele Punkte hat, gewinnt
+
+// Punkte, die der Spieler im Modus "1 Spieler" für einen Sieg bekommt
+var punkte_sieg = 1000;                     // Grundwert für jeden Sieg
+var punkte_pro_differenz = 100;             // pro Punkt Vorsprung (10:3 sind 7 Punkte Differenz)
+var zeit_ziel = 300;                        // bis zu so vielen Sekunden gibt es einen Zeitbonus
+var punkte_pro_sekunde = 10;                // Zeitbonus: pro Sekunde, die er unter zeit_ziel bleibt
 var modus = 2;                              // 1 = allein gegen den Computer, 2 = zwei Spieler
 var ki_speed = 5;                           // wie schnell der Computer-Schläger fährt (kleiner = leichter)
 var ki_fehler = 0;                          // wie weit der Computer danebenzielt (wird immer neu ausgewürfelt)
@@ -31,6 +38,8 @@ var timer;                                  // die Spielschleife (setInterval)
 var pause;                                  // die kurze Pause nach einem Punkt (setTimeout)
 var laeuft = false;                         // true, solange der Ball fliegt
 var spielende = false;                      // true, wenn jemand gewonnen hat
+var startzeit = 0;                          // wann das Spiel begonnen hat (0 = noch nicht gestartet)
+var endpunkte = 0;                          // Punkte des Spielers nach einem Sieg gegen den Computer
 var tasten = { W: false, S: false, O: false, L: false, ARROWUP: false, ARROWDOWN: false };   // welche Tasten gerade gedrückt sind
 
 // Zeichnet Ball und Schläger an ihre aktuelle Position
@@ -116,6 +125,32 @@ function pruefeSchlaeger() {
     }
 }
 
+// Wie viele Punkte man zum Sieg braucht (hängt vom Modus ab)
+function gewinnpunkteZiel() {
+    if (modus == 1) {
+        return gewinnpunkte_solo;
+    }
+    return gewinnpunkte_zwei;
+}
+
+// Ergebnis im Modus "1 Spieler": Siegpunkte aus Zeit und Differenz berechnen und als Text zurückgeben
+function ergebnisSolo(nummer) {
+    var stand = punkte1 + ":" + punkte2;
+    if (nummer == 2) {
+        endpunkte = 0;                  // der Computer hat gewonnen: keine Punkte
+        return t("pp_verloren_solo").replace("{stand}", stand);
+    }
+    var sekunden = Math.round((new Date().getTime() - startzeit) / 1000);
+    var differenz = punkte1 - punkte2;
+    var zeitbonus = Math.max(0, zeit_ziel - sekunden) * punkte_pro_sekunde;
+    endpunkte = punkte_sieg + differenz * punkte_pro_differenz + zeitbonus;
+    return t("pp_ergebnis_solo")
+        .replace("{stand}", stand)
+        .replace("{sekunden}", sekunden)
+        .replace("{differenz}", differenz)
+        .replace("{punkte}", endpunkte);
+}
+
 // Ein Punkt für einen Spieler (nummer = 1 oder 2)
 function punkt(nummer) {
     clearInterval(timer);
@@ -129,9 +164,13 @@ function punkt(nummer) {
         $("#punkte2").text(punkte2);
     }
 
-    if (punkte1 >= gewinnpunkte || punkte2 >= gewinnpunkte) {
+    if (punkte1 >= gewinnpunkteZiel() || punkte2 >= gewinnpunkteZiel()) {
         spielende = true;
-        zeigeMeldung(t("pp_gewinnt" + nummer + (modus == 1 ? "_solo" : "")));
+        if (modus == 1) {
+            zeigeMeldung(ergebnisSolo(nummer));
+        } else {
+            zeigeMeldung(t("pp_gewinnt" + nummer));
+        }
         $("#play").html(t("pp_nochmal"));
         return;
     }
@@ -206,6 +245,8 @@ function zuruecksetzen() {
     clearTimeout(pause);        // sonst startet das Spiel nach dem Zurücksetzen von selbst
     laeuft = false;
     spielende = false;
+    startzeit = 0;
+    endpunkte = 0;
     punkte1 = 0;
     punkte2 = 0;
     $("#punkte1").text(0);
@@ -255,6 +296,9 @@ $(document).ready(function() {
             zuruecksetzen();            // nach einem Sieg: neues Spiel mit 0:0
         }
         zeigeMeldung("");
+        if (startzeit == 0) {
+            startzeit = new Date().getTime();   // Zeit läuft ab dem ersten Start, nicht neu nach jeder Pause
+        }
         starteSchleife();
     });
 
