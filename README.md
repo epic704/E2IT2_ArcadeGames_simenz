@@ -9,9 +9,6 @@ Repository für die Entwiocklung des Web Projekts.
 
 ## TO-DO
 - Alles dokumentieren was der Code wo tut
-- Ping-Pong fertig mit javaskript machen
-- Punkte System erstellen
-- Höstpunkt zahlen anzeigen lassen für Jedes Spiel einzeln
 - Testen
 - Bei spielen wenn man auf dies geht eine vorschau öffnet wie bei wikipedia
 
@@ -31,4 +28,7 @@ Repository für die Entwiocklung des Web Projekts.
 - CSS Optik Ping-Pong, Shooter gemacht
 - Tetris und Snack als Statische Seiten ohne Javaskript und Logi gemacht
 - Geschaut das einmal Verwendeter CSS Code nicht nochmals gecshrieben ist sonder vom entsprechenter seite aufgerufen wird
+- Ping-Pong und Shooter JavaSkript Code beendet funktionierenen nun beide
+- Sprache zwichen Deutsch und Englisch wechseln
+- Punkte System eingebaut
 - 
