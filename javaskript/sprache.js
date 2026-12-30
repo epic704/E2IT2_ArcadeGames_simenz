@@ -122,6 +122,7 @@ var texte = {
         te_tipp: "Lass keine Löcher unter den Steinen. Eine glatte Fläche macht es leichter, volle Reihen zu bauen.",
 
         // Space Invaders
+        si_footer: "[PFEILTASTEN + LEERTASTE]",
         si_ziel: "Schieße alle Aliens ab, bevor sie den unteren Rand erreichen. Je mehr du abschießt, desto höher ist dein Score.",
         si_s1: "Kanone nach links oder rechts bewegen",
         si_s2: "Schuss abfeuern",
@@ -272,6 +273,7 @@ var texte = {
         te_tipp: "Leave no holes under the blocks. A flat surface makes it easier to build full rows.",
 
         // Space Invaders
+        si_footer: "[ARROW KEYS + SPACE BAR]",
         si_ziel: "Shoot down all the aliens before they reach the bottom edge. The more you shoot, the higher your score.",
         si_s1: "Move the cannon left or right",
         si_s2: "Fire a shot",
