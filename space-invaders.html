@@ -14,7 +14,14 @@
     <!-- Seiten-Icon (Favicon) -->
     <link rel="icon" href="./favicon.ico" type="image/x-icon" />
 </head>
-<body>
+<body class="spiel-seite">
+  <header>
+    <h1 class="retro-title"><span class="line">Space Invaders</span></h1>
+    <nav>
+      <a href="./index.html" data-i18n="zurueck_haupt">Zurück zur Haupt Seite</a>
+    </nav>
+  </header>
+  <main class="arcade-cabinet">
     <div class="arcade-screen">
     <!-- Punkteanzeige -->
     <div class="hud-top">
@@ -119,8 +126,16 @@
       </ol>
       <h4 data-i18n="tipp">Tipp</h4>
       <p data-i18n="si_tipp">Schieße zuerst die unteren Reihen ab. Sie sind dir am nächsten und treffen dich am schnellsten.</p>
-      <p><a href="./index.html" data-i18n="zurueck_arcade">Zurück zu ArcadeGames</a> &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
     </section>
+  </main>
+
+  <aside>
+    <label for="sprache" data-i18n="sprache_label">Sprache auswahl</label>
+    <select id="sprache" name="sprache">
+      <option value="de">Deutsch</option>
+      <option value="en">English</option>
+    </select>
+  </aside>
 
     <footer>
         <p>&copy; 2026 ArcadeGames &middot; <a href="./index.html" data-i18n="nav_startseite">Startseite</a> &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
