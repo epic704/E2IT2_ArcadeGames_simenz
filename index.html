@@ -17,28 +17,22 @@
                 <span class="line" data-i18n="willkommen_2"> Willkommen zu </span>
                 <span class="line"> ArcadeGames</span>
             </h1>
-            <nav>
-                <input type="checkbox" id="menu-toggle"/>
-                <label for="menu-toggle"> 
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                </label>
-                <ul class="ul-in-nav">
-                    <li>
-                        <a href="#games" data-i18n="nav_games">Games</a>
-                    </li>
-                    <li>
-                        <a href="#highscore" data-i18n="nav_highscore">Highscore</a>
-                    </li>
-                    <li>
-                        <a href="./login.html">Login</a>
-                    </li>
-                    <li>
-                        <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a>
-                    </li>
-                </ul>
-            </nav>
+            <nav aria-label="Hauptmenü">
+      <input type="checkbox" id="menu-toggle"/>
+      <label for="menu-toggle" aria-label="Menü">
+        <div></div>
+        <div></div>
+        <div></div>
+      </label>
+      <ul class="ul-in-nav">
+        <li><a href="./index.html" data-i18n="nav_startseite" aria-current="page">Startseite</a></li>
+        <li><a href="./index.html#games" data-i18n="nav_games">Games</a></li>
+        <li><a href="./index.html#highscore" data-i18n="nav_highscore">Highscore</a></li>
+        <li><a href="./ueber.html" data-i18n="nav_ueber">Über das Projekt</a></li>
+        <li><a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></li>
+        <li><a href="./login.html" data-i18n="nav_login">Login</a></li>
+      </ul>
+    </nav>
         </header>
         <aside>
             <label for="sprache" data-i18n="sprache_label">Sprache auswahl</label>
@@ -131,7 +125,7 @@
         </main>
 
         <footer>
-            <p>&copy; 2026 ArcadeGames &middot; <a href="./index.html" data-i18n="nav_startseite">Startseite</a> &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
+            <p>&copy; 2026 ArcadeGames &middot; <a href="./index.html" data-i18n="nav_startseite">Startseite</a> &middot; <a href="./ueber.html" data-i18n="nav_ueber">Über das Projekt</a> &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
         </footer>
 
         <!-- jQuery und JavaScript laden -->
