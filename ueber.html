@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- Zeichensatzkodierung festlegen -->
+    <meta http-equiv="Content Type" content="text/html" charset="utf-8" />
+    <meta name="description" content="Über das Projekt ArcadeGames: Worum es geht, welche Technik dahintersteckt und welche Spiele schon laufen.">
+    <!-- Viewport festlegen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Stylesheet laden (erst global, dann seitenspezifisch) -->
+    <link rel="stylesheet" href="./css/desian-global-style.css" type="text/css" />
+    <link rel="stylesheet" href="./css/ueber-styles.css" type="text/css" />
+    <!-- Titel festlegen -->
+    <title data-i18n="ue_title">Über das Projekt | ArcadeGames</title>
+    <!-- Seiten-Icon (Favicon) -->
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+</head>
+
+<body class="spiel-seite">
+  <header>
+    <h1 class="retro-title"><span class="line" data-i18n="ue_h1">Über das Projekt</span></h1>
+    <nav aria-label="Hauptmenü">
+      <input type="checkbox" id="menu-toggle"/>
+      <label for="menu-toggle" aria-label="Menü">
+        <div></div>
+        <div></div>
+        <div></div>
+      </label>
+      <ul class="ul-in-nav">
+        <li><a href="./index.html" data-i18n="nav_startseite">Startseite</a></li>
+        <li><a href="./index.html#games" data-i18n="nav_games">Games</a></li>
+        <li><a href="./index.html#highscore" data-i18n="nav_highscore">Highscore</a></li>
+        <li><a href="./ueber.html" data-i18n="nav_ueber" aria-current="page">Über das Projekt</a></li>
+        <li><a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></li>
+        <li><a href="./login.html" data-i18n="nav_login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="arcade-cabinet ueber">
+    <h2 class="retro-ueber"><span class="line" data-i18n="ue_h2">Worum geht's?</span></h2>
+    <p class="ueber-intro" data-i18n="ue_intro">ArcadeGames ist eine Webseite mit klassischen Arcade-Spielen im Retro-Neon-Look. Sie ist mein Schulprojekt im 2. Ausbildungsjahr als Fachinformatiker für Systemintegration (Kurs Webtechnik). Alle Spiele laufen direkt im Browser, ohne Download und ohne Anmeldung.</p>
+
+    <div class="ueber-grid">
+      <!-- Was kann die Seite? -->
+      <section class="ueber-karte" aria-labelledby="ue-kann">
+        <h3 id="ue-kann" data-i18n="ue_kann">Was kann die Seite?</h3>
+        <ul>
+          <li data-i18n="ue_k1">Zwei Spiele zum Spielen: Shooter und Ping-Pong (zu zweit oder allein gegen den Computer).</li>
+          <li data-i18n="ue_k2">Zu jedem Spiel gibt es eine Anleitung mit Ziel, Steuerung, Regeln und Tipp.</li>
+          <li data-i18n="ue_k3">Die ganze Seite gibt es auf Deutsch und auf Englisch. Die Wahl bleibt gespeichert.</li>
+          <li data-i18n="ue_k4">Ein Kontaktformular, eine Login-Oberfläche und eine eigene 404-Seite.</li>
+          <li data-i18n="ue_k5">Die Seite passt sich an die Bildschirmgröße an und lässt sich mit der Tastatur bedienen.</li>
+        </ul>
+      </section>
+
+      <!-- Welche Spiele laufen? -->
+      <section class="ueber-karte" aria-labelledby="ue-stand">
+        <h3 id="ue-stand" data-i18n="ue_stand">Stand der Spiele</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row"><a href="./Shooter.html">Shooter</a></th><td><span class="status status-spielbar" data-i18n="ue_spielbar">Spielbar</span></td></tr>
+            <tr><th scope="row"><a href="./Ping-Pong.html">Ping-Pong</a></th><td><span class="status status-spielbar" data-i18n="ue_spielbar">Spielbar</span></td></tr>
+            <tr><th scope="row"><a href="./Snack.html">Snake</a></th><td><span class="status status-vorschau" data-i18n="ue_vorschau">Vorschau</span></td></tr>
+            <tr><th scope="row"><a href="./Tetris.html">Tetris</a></th><td><span class="status status-vorschau" data-i18n="ue_vorschau">Vorschau</span></td></tr>
+            <tr><th scope="row"><a href="./Pac-Man.html">Pac-Man</a></th><td><span class="status status-vorschau" data-i18n="ue_vorschau">Vorschau</span></td></tr>
+            <tr><th scope="row"><a href="./space-invaders.html">Space Invaders</a></th><td><span class="status status-vorschau" data-i18n="ue_vorschau">Vorschau</span></td></tr>
+          </tbody>
+        </table>
+        <p class="ueber-klein" data-i18n="ue_stand_p">„Vorschau“ heißt: Das Spielfeld ist schon gebaut, die Steuerung folgt noch.</p>
+      </section>
+
+      <!-- Technik -->
+      <section class="ueber-karte" aria-labelledby="ue-technik">
+        <h3 id="ue-technik" data-i18n="ue_technik">Technik dahinter</h3>
+        <h4>HTML</h4>
+        <p data-i18n="ue_t_html">Gegliederte Seiten mit header, nav, main, aside und footer, Tabellen, Formulare mit Beschriftungen.</p>
+        <h4>CSS</h4>
+        <p data-i18n="ue_t_css">Grid und Flexbox für das Layout, Media Queries für das Handy, eine gemeinsame Datei für alle Seiten und je eine kleine Datei pro Spiel.</p>
+        <h4>JavaScript</h4>
+        <p data-i18n="ue_t_js">jQuery für die Spiele (Spielschleife, Tastatur, Punkte) und für die Sprachumschaltung. Der Computer-Gegner bei Ping-Pong folgt dem Ball mit begrenzter Geschwindigkeit.</p>
+      </section>
+
+      <!-- Wer -->
+      <section class="ueber-karte" aria-labelledby="ue-wer">
+        <h3 id="ue-wer" data-i18n="ue_wer">Wer steckt dahinter?</h3>
+        <!-- TODO: [Dein Name] durch den eigenen Namen ersetzen. -->
+        <p data-i18n="ue_wer_p">Gemacht von [Dein Name] als Schulprojekt im Kurs Webtechnik. Der Quellcode liegt auf GitHub und wächst Stück für Stück.</p>
+        <h4 data-i18n="ue_idee">Fehler gefunden oder eine Idee?</h4>
+        <p><a href="./kontakt.html" data-i18n="ue_kontakt">Schreib mir über die Kontakt-Seite.</a></p>
+      </section>
+    </div>
+  </main>
+
+  <aside>
+    <label for="sprache" data-i18n="sprache_label">Sprache auswahl</label>
+    <select id="sprache" name="sprache">
+      <option value="de">Deutsch</option>
+      <option value="en">English</option>
+    </select>
+  </aside>
+
+  <footer>
+    <p>&copy; 2026 ArcadeGames &middot; <a href="./index.html" data-i18n="nav_startseite">Startseite</a> &middot; <a href="./ueber.html" data-i18n="nav_ueber">Über das Projekt</a> &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
+  </footer>
+
+  <!-- jQuery und JavaScript laden -->
+  <script src="./javaskript/jquery-3.6.0.min.js"></script>
+  <script src="./javaskript/sprache.js"></script>
+</body>
+</html>

@@ -18,8 +18,21 @@
 <body class="spiel-seite">
   <header>
     <h1 class="retro-title"><span class="line">Pac-Man</span></h1>
-    <nav>
-      <a href="./index.html" data-i18n="zurueck_haupt">Zurück zur Haupt Seite</a>
+    <nav aria-label="Hauptmenü">
+      <input type="checkbox" id="menu-toggle"/>
+      <label for="menu-toggle" aria-label="Menü">
+        <div></div>
+        <div></div>
+        <div></div>
+      </label>
+      <ul class="ul-in-nav">
+        <li><a href="./index.html" data-i18n="nav_startseite">Startseite</a></li>
+        <li><a href="./index.html#games" data-i18n="nav_games" aria-current="true">Games</a></li>
+        <li><a href="./index.html#highscore" data-i18n="nav_highscore">Highscore</a></li>
+        <li><a href="./ueber.html" data-i18n="nav_ueber">Über das Projekt</a></li>
+        <li><a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></li>
+        <li><a href="./login.html" data-i18n="nav_login">Login</a></li>
+      </ul>
     </nav>
   </header>
 
@@ -121,7 +134,7 @@
   </aside>
 
   <footer>
-    <p>&copy; 2026 ArcadeGames &middot; <a href="./index.html" data-i18n="nav_startseite">Startseite</a> &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
+    <p>&copy; 2026 ArcadeGames &middot; <a href="./index.html" data-i18n="nav_startseite">Startseite</a> &middot; <a href="./ueber.html" data-i18n="nav_ueber">Über das Projekt</a> &middot; <a href="./kontakt.html" data-i18n="nav_kontakt">Kontakt</a></p>
   </footer>
 
     <!-- jQuery und JavaScript laden -->

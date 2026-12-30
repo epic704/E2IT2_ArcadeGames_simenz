@@ -1,0 +1,108 @@
+@charset "utf-8";
+
+/* Breiter Spielkasten: die Karten stehen in zwei Spalten */
+.arcade-cabinet.ueber {
+  width: min(100%, 960px);
+}
+
+.ueber-intro {
+  max-width: 60ch;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+.ueber-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+}
+
+/* Karten im gleichen Stil wie bei Kontakt und Login */
+.ueber-karte {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 2px solid #ff5ad9;
+  border-radius: 14px;
+  background: rgba(18, 3, 39, 0.65);
+  box-shadow: 0 0 18px rgba(255, 90, 217, 0.2);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+.ueber-karte h3,
+.ueber-karte h4 {
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.7;
+}
+
+.ueber-karte h3 {
+  margin: 0 0 12px;
+  color: #f7a0ff;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+}
+
+.ueber-karte h4 {
+  margin: 18px 0 8px;
+  color: #42f5e9;
+  font-size: clamp(0.55rem, 1.6vw, 0.7rem);
+}
+
+.ueber-karte p,
+.ueber-karte ul {
+  margin: 0 0 8px;
+}
+
+.ueber-karte ul {
+  padding-left: 1.4em;
+}
+
+.ueber-karte li {
+  margin-bottom: 6px;
+}
+
+.ueber-klein {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #c9b3d9;
+}
+
+/* Tabelle mit dem Stand der Spiele */
+.ueber-karte table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ueber-karte th,
+.ueber-karte td {
+  padding: 8px 4px;
+  border-bottom: 1px dashed rgba(247, 217, 255, 0.35);
+  text-align: left;
+}
+
+.ueber-karte th {
+  font-weight: normal;
+}
+
+/* Kleine Schilder "Spielbar" und "Vorschau" */
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.status-spielbar { color: #65e572; }
+.status-vorschau { color: #ff8be8; }
+
+@media (max-width: 40em) {
+  .ueber-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
