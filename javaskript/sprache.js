@@ -53,7 +53,7 @@ var texte = {
         ue_t_css: "Grid und Flexbox für das Layout, Media Queries für das Handy, eine gemeinsame Datei für alle Seiten und je eine kleine Datei pro Spiel.",
         ue_t_js: "jQuery für die Spiele (Spielschleife, Tastatur, Punkte) und für die Sprachumschaltung. Der Computer-Gegner bei Ping-Pong folgt dem Ball mit begrenzter Geschwindigkeit.",
         ue_wer: "Wer steckt dahinter?",
-        ue_wer_p: "Gemacht von [Dein Name] als Schulprojekt im Kurs Webtechnik. Der Quellcode liegt auf GitHub und wächst Stück für Stück.",
+        ue_wer_p: "Gemacht von Simon Enz als Schulprojekt im Kurs Webtechnik. Der Quellcode liegt auf GitHub und wächst Stück für Stück.",
         ue_idee: "Fehler gefunden oder eine Idee?",
         ue_kontakt: "Schreib mir über die Kontakt-Seite.",
 
@@ -228,7 +228,7 @@ var texte = {
         ue_t_css: "Grid and Flexbox for the layout, media queries for phones, one shared file for all pages and a small file for each game.",
         ue_t_js: "jQuery for the games (game loop, keyboard, points) and for switching the language. The computer opponent in Ping-Pong follows the ball at a limited speed.",
         ue_wer: "Who is behind it?",
-        ue_wer_p: "Made by [Your name] as a school project in the web technology course. The source code is on GitHub and grows step by step.",
+        ue_wer_p: "Made by Simon Enz as a school project in the web technology course. The source code is on GitHub and grows step by step.",
         ue_idee: "Found a bug or have an idea?",
         ue_kontakt: "Write to me via the contact page.",
 
